@@ -284,117 +284,12 @@ img{display:block;max-width:100%}
   #projects .cw-panel {break-inside: avoid; margin-bottom: 1.5rem !important;}
 }
 
-#thinking {
-  --fn-rule: #343434;
-  background: #0b0b0b;
-  color: #f1efeb;
-  padding-block: clamp(64px, 8vw, 120px);
-  scroll-margin-top: 24px;
-}
-#thinking .fn-heading {
-  display: grid;
-  gap: 14px;
-  margin: 0 0 clamp(28px, 4vw, 56px);
-}
-#thinking .fn-kicker {
-  color: #a6a39e;
-  font: 500 .79rem/1.4 var(--pp, Arial, sans-serif);
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-#thinking h2 {
-  margin: 0;
-  font-size: clamp(2.65rem, 5.7vw, 5.4rem);
-  line-height: 1.1;
-  letter-spacing: -.055em;
-}
-#thinking .fn-index { border-top: 1px solid var(--fn-rule); }
-#thinking .fn-entry,
-#thinking .fn-more { border-bottom: 1px solid var(--fn-rule); }
-#thinking .fn-entry { scroll-margin-block-start: 20px; }
-#thinking summary {
-  cursor: pointer;
-  list-style: none;
-  text-align: left;
-}
-#thinking summary::-webkit-details-marker { display: none; }
-#thinking summary:focus-visible {
-  outline: 2px solid var(--orange, #ff630f);
-  outline-offset: -2px;
-}
-#thinking .fn-entry > summary {
-  display: grid;
-  grid-template-columns: clamp(5.2rem, 10vw, 10rem) minmax(0, 1fr) 28px;
-  align-items: center;
-  column-gap: clamp(12px, 2vw, 32px);
-  padding: clamp(20px, 2.1vw, 36px) 2px;
-}
-#thinking .fn-topic { color: #b4b1aa; font-size: .875rem; line-height: 1.4; }
-#thinking .fn-title { font-size: clamp(1.2rem, 2.05vw, 2rem); line-height: 1.45; font-weight: 500; }
-#thinking .fn-icon {
-  position: relative;
-  display: inline-block;
-  justify-self: end;
-  width: 24px;
-  height: 24px;
-  color: var(--orange, #ff630f);
-}
-#thinking .fn-icon::before,
-#thinking .fn-icon::after {
-  content: "";
-  position: absolute;
-  left: 5px;
-  right: 5px;
-  top: 50%;
-  height: 1.5px;
-  background: currentColor;
-}
-#thinking .fn-icon::after { transform: rotate(90deg); }
-#thinking details[open] > summary > .fn-icon::after { display: none; }
-#thinking .fn-prose {
-  max-width: 43rem;
-  margin-inline-start: calc(clamp(5.2rem, 10vw, 10rem) + clamp(12px, 2vw, 32px) + 2px);
-  padding: 0 0 26px;
-  color: #ccc9c2;
-  font-size: 1rem;
-  line-height: 1.95;
-  overflow-wrap: anywhere;
-}
-#thinking .fn-prose p { margin: 0 0 1em; }
-#thinking .fn-more > summary {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 20px 2px;
-  color: #c2bfb8;
-  font-size: .9375rem;
-}
-#thinking .fn-more > summary .fn-icon { width: 20px; height: 20px; }
-#thinking .fn-more .fn-open,
-#thinking .fn-more[open] .fn-closed { display: none; }
-#thinking .fn-more[open] .fn-open { display: inline; }
-#thinking .fn-more[open] > summary { border-bottom: 1px solid var(--fn-rule); }
-#thinking .fn-more > .fn-entry:last-child { border-bottom: 0; }
-@media (hover:hover) {
-  #thinking summary:hover .fn-title,
-  #thinking .fn-more > summary:hover { color: var(--orange, #ff630f); }
-}
-@media (max-width: 650px) {
-  #thinking .fn-entry > summary { grid-template-columns: minmax(0, 1fr) 24px; gap: 6px 9px; }
-  #thinking .fn-topic { grid-column: 1; font-size: .79rem; }
-  #thinking .fn-title { grid-column: 1; }
-  #thinking .fn-entry > summary .fn-icon { grid-column: 2; grid-row: 1 / 3; }
-  #thinking .fn-prose { margin-inline-start: 0; line-height: 1.85; }
-}
-
 @media (pointer:fine) and (prefers-reduced-motion:no-preference){.portrait.cursor-active,.portrait.cursor-active *{cursor:none}}
-#projects .cw-kicker,#thinking .fn-kicker{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;color:#c6c5bd;letter-spacing:.115em}
-#thinking .fn-kicker{display:flex;align-items:center;gap:.65rem}
-#thinking .fn-kicker::before{content:"";width:22px;height:2px;background:var(--orange)}
-#projects .cw-heading h2,#thinking h2{font-weight:600;font-size:clamp(40px,4.15vw,72px)}
-#projects .cw-heading h2::after,#thinking h2::after{content:".";color:var(--orange)}
+#projects .cw-kicker{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;color:#c6c5bd;letter-spacing:.115em}
+#projects .cw-heading h2{font-weight:600;font-size:clamp(40px,4.15vw,72px)}
+#projects .cw-heading h2::after{content:".";color:var(--orange)}
 @media(max-width:760px){html:not(.js-ready) .topnav{display:flex;gap:12px}html:not(.js-ready) .topnav a{font-size:12px}html:not(.js-ready) .mast-actions{display:none}}
-@media print{.mast,.hero-button,.contact-tools,.backtop,.hero-registration,.pointer-ring,.nav-clock{display:none!important}.hero-in{min-height:auto}.hero-in,.career,.approach-in,#thinking,#projects,.contact{padding-block:22px}.hero h1{font-size:70px}.cw-panel[hidden]{display:grid!important}}
+@media print{.mast,.hero-button,.contact-tools,.backtop,.hero-registration,.pointer-ring,.nav-clock{display:none!important}.hero-in{min-height:auto}.hero-in,.career,.approach-in,#projects,.contact{padding-block:22px}.hero h1{font-size:70px}.cw-panel[hidden]{display:grid!important}}
 .hero-in{pointer-events:none}.hero-copy{pointer-events:auto}
 .hero h1{font-stretch:100%;letter-spacing:-.058em;font-weight:560;margin-left:-.048em}
 .hero h1 .word + .word{font-weight:350}
@@ -427,9 +322,6 @@ img{display:block;max-width:100%}
 .kit-card h4{font-size:clamp(17px,1.4vw,20px);font-weight:550;line-height:1.5;margin:19px 0 7px}
 .kit-card>p{margin-top:20px;font-size:16px;line-height:1.75;color:#c6c4be;text-wrap:pretty}
 .kit-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;width:100%;margin-top:auto;padding-top:20px}
-.kit-source{font-size:13px;line-height:1.5;color:#c9b4a4;text-decoration:underline;text-underline-offset:.25em;padding-block:8px}
-.kit-source:hover,.kit-source:focus-visible{color:var(--orange)}
-.kit-ready .kit-card:not([data-side="current"]) .kit-source{visibility:hidden}
 .kit-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
 .kit-tags li{font-size:12px;line-height:1.4;color:#dcd9d0;border:1px solid #58564f;border-radius:15px;padding:4px 11px}
 .kit-ready .kit-stage{--card-width:min(48%,600px);display:grid;isolation:isolate;align-items:stretch;justify-items:center;grid-template-columns:1fr;gap:0;position:relative;touch-action:pan-y pinch-zoom}
@@ -447,7 +339,6 @@ img{display:block;max-width:100%}
 .kit-dots button::after{content:"";width:7px;height:7px;border-radius:9px;background:#77736a;transition:width .2s,background .2s}
 .kit-dots button[aria-current="true"]::after{width:18px;background:var(--orange)}
 .kit-step:hover{border-color:var(--orange);color:var(--orange)}
-@media(min-width:761px){.menu-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:900px){.kit-ready .kit-stage{--card-width:62%}.kit-ready .kit-card{min-height:318px}}
 @media(max-width:650px){
  .kit-ready .kit-stage{--card-width:91%}.kit-card{padding:21px;border-radius:12px}.kit-head h2{margin:10px 0}.kit-head .overline{font-size:11px}
@@ -562,13 +453,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <header class="mast" id="top">
   <div class="wrap mast-in">
     <a class="brand" href="#home" aria-label="TEDPM 首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>TEDPM<span class="brand-point">.</span></a>
-    <nav class="topnav" aria-label="主导航"><a href="#projects">精选案例</a><a href="#ai-toolkit">AI 工具栈</a><a href="#thinking">产品笔记</a><a href="#about">工作经历</a></nav>
+    <nav class="topnav" aria-label="主导航"><a href="#projects">精选案例</a><a href="#ai-toolkit">AI 工具栈</a><a href="#about">工作经历</a></nav>
     <div class="mast-actions"><span class="nav-clock mono"><span>GMT+8</span> <time id="clock" aria-label="北京时间"></time></span><a class="contact-pill" href="#contact">联系我<span class="mail-icon" aria-hidden="true"></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="打开导航菜单"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
     </div>
   </div>
   <nav id="menu-panel" class="menu-panel" aria-label="网站目录" hidden><div class="wrap menu-grid">
-    <a href="#projects"><span>精选案例</span><small>Selected work</small></a><a href="#arsenal"><span>产品方法</span><small>Approach</small></a><a href="#ai-toolkit"><span>AI 工具栈</span><small>AI toolkit</small></a><a href="#thinking"><span>产品笔记</span><small>Field notes</small></a><a href="#about"><span>工作经历</span><small>Experience</small></a><a href="#contact"><span>联系我</span><small>Contact</small></a>
+    <a href="#projects"><span>精选案例</span><small>Selected work</small></a><a href="#arsenal"><span>产品方法</span><small>Approach</small></a><a href="#ai-toolkit"><span>AI 工具栈</span><small>AI toolkit</small></a><a href="#about"><span>工作经历</span><small>Experience</small></a><a href="#contact"><span>联系我</span><small>Contact</small></a>
   </div></nav>
 </header>
 <main id="main">
@@ -684,36 +575,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="kit-card-head"><span class="kit-count mono">01</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l12 7v14l-12 7-12-7V12z"/><path d="M14 14l12 7v14l-12 7-12-7V21zM34 14l12 7v14l-12 7-12-7V21z"/></svg></span></div>
       <div class="kit-name"><h3 lang="en">GPT</h3></div>
 <p>用 GPT-6.2 Astra 做复杂推理、产品研究和代码评审；日常迭代可用 GPT-6.2 Sol。</p>
-      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>GPT-6.2 Astra</li><li>GPT-6.2 Sol</li></ul>
-        <a class="kit-source" href="https://www.huangxiyuan.net/#tool-gpt" aria-label="查看黄锡源的 GPT 原文">黄锡源 · 原文</a></div>
+      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>GPT-6.2 Astra</li><li>GPT-6.2 Sol</li></ul></div>
     </article>
 <article class="kit-card" aria-label="Claude">
       <div class="kit-card-head"><span class="kit-count mono">02</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5v13m0 11v14M5 24h13m11 0h14M11 11l9 9m8 8l9 9m0-26l-9 9m-8 8l-9 9"/><circle cx="24" cy="24" r="6"/><path d="M18 5l3 10m13 3l8-3M15 31l-9 5m23-3l4 10"/></svg></span></div>
       <div class="kit-name"><h3 lang="en">Claude</h3></div>
 <p>用 Claude Fable 5.2 拆解复杂技术问题，用 Claude Opus 5.5 做架构评审与长任务规划。</p>
-      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>Fable 5.2</li><li>Opus 5.5</li></ul>
-        <a class="kit-source" href="https://www.huangxiyuan.net/#tool-claude" aria-label="查看黄锡源的 Claude 原文">黄锡源 · 原文</a></div>
+      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>Fable 5.2</li><li>Opus 5.5</li></ul></div>
     </article>
 <article class="kit-card" aria-label="Grok Bot">
       <div class="kit-card-head"><span class="kit-count mono">03</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38L39 7 27 38l-6-11-17 11zM21 27L39 7"/><path d="M6 18l9-7M9 25l9-7"/></svg></span></div>
       <div class="kit-name"><h3 lang="en">Grok Bot</h3></div>
 <p>定期信息整理与跨应用跟进</p>
-      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>Personal Agent</li><li>任务授权</li></ul>
-        <a class="kit-source" href="https://www.huangxiyuan.net/#tool-grok-bot" aria-label="查看黄锡源的 Grok Bot 原文">黄锡源 · 原文</a></div>
+      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>Personal Agent</li><li>任务授权</li></ul></div>
     </article>
 <article class="kit-card" aria-label="Gemini">
       <div class="kit-card-head"><span class="kit-count mono">04</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4c1.9 11 6 16.7 18 19-12 2.2-16 7-18 19-2.1-11.6-7-17.1-18-19 11.4-2.4 15.9-7.3 18-19z"/><path d="M38 3c.5 4 2.5 6 6 6.5-3.5.7-5.5 3-6 6.5-.8-3.6-2.2-5.9-6-6.5 3.7-.5 5.5-2.7 6-6.5z"/></svg></span></div>
       <div class="kit-name"><h3 lang="en">Gemini</h3></div>
 <p>对照文档、图表与界面截图</p>
-      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>Gemini 4 Carbon</li><li>多模态研究</li></ul>
-        <a class="kit-source" href="https://www.huangxiyuan.net/#tool-gemini" aria-label="查看黄锡源的 Gemini 原文">黄锡源 · 原文</a></div>
+      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>Gemini 4 Carbon</li><li>多模态研究</li></ul></div>
     </article>
 <article class="kit-card" aria-label="DeepSeek Harness">
       <div class="kit-card-head"><span class="kit-count mono">05</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="40" height="32" rx="4"/><path d="M4 16h40M11 23l6 5-6 5m11 0h9"/><path d="M9 12h1m3 0h1"/></svg></span></div>
       <div class="kit-name"><h3 lang="en">DeepSeek Harness</h3></div>
 <p>结合执行轨迹核验结果。</p>
-      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>DeepSeek V4.1 Flash</li><li>执行轨迹</li></ul>
-        <a class="kit-source" href="https://www.huangxiyuan.net/#tool-deepseek-harness" aria-label="查看黄锡源的 DeepSeek Harness 原文">黄锡源 · 原文</a></div>
+      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>DeepSeek V4.1 Flash</li><li>执行轨迹</li></ul></div>
     </article>
       </div>
       <div class="kit-controls" hidden>
@@ -725,83 +611,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
   </div>
 </section>
-  <section id="thinking" aria-labelledby="field-notes-heading">
-  <div class="wrap">
-    <header class="fn-heading">
-      <span class="fn-kicker" lang="en">Field Notes</span>
-      <h2 id="field-notes-heading">产品笔记</h2>
-    </header>
-    <div class="fn-index">
-    <details class="fn-entry" id="note-grading-hardware-buyers">
-      <summary><span class="fn-topic">跨境获客</span><span class="fn-title">网站上有扳手，就算五金经销商吗？</span><span class="fn-icon" aria-hidden="true"></span></summary>
-      <div class="fn-prose">
-        <p>给越南五金买家做分级时，我印象最深的是一类设备维修公司。官网有成排的工具照片，公司名里也带着「贸易」或「技术服务」。模型很容易把它们排到前面。销售跟进后才发现，对方带着工具去工厂做维修，采购只够自用。网页上的每条信息都可能是真的，拼出来的客户画像却错了。</p>
-        <p>我和熟悉越南市场的销售复核分级，把支持每个结论的原文放在一起读。分歧最大的时候，讨论就落到具体问题上。网页写了「扳手」，能证明品类相关。只有看到「向当地机械厂批发扳手」，才知道这桩生意里谁卖给谁。如果还有相关进口记录，采购身份又多了一层依据。</p>
-        <p>据此，我把工作台上最显眼的位置留给分级理由和对应原文。销售能顺着那句话判断，有疑问就改级，并顺手勾选「实为货代」或「品类不符」等原因。每周抽检时，我会把评级偏高和评级偏低的样本一起拿出来。前者浪费跟进时间，后者会让真正的买家一直留在名单底部，两边需要改的规则往往不同。</p>
-        <p>后续模型分级和销售抽检的一致率稳定在 83% 以上。这个数字回答的是模型在多少判断上与销售相符。至于客户愿不愿意询价，仍要靠实际跟进去验证。我希望销售看到高评级后，知道自己为什么值得花这几分钟，也能在证据不足时放心地推翻它。</p>
-      </div>
-    </details>
-    <details class="fn-entry" id="note-wedding-budget">
-      <summary><span class="fn-topic">备婚规划</span><span class="fn-title">一张婚礼预算表，谁来算这笔账？</span><span class="fn-icon" aria-hidden="true"></span></summary>
-      <div class="fn-prose">
-        <p>在中国婚博会做备婚方案时，我们遇到了模型算账失准的问题。举个例子，新人给了 15 万元，假如模型把婚宴、摄影、礼服安排得有零有整，逐项相加却要 17.5 万元，这张表看上去就比实际可靠。一个正在比较婚宴场地的新人，如果照着第一行去付定金，可能要到最后一项才发现钱不够。这让我重新想了一遍，表里的每个数字究竟该由谁负责。</p>
-        <p>我把城市、婚期、桌数和总预算交给规则引擎。它先用本地行情判断需求是否可行，再按品类分配金额。假设新人想在上海办十五桌草坪婚礼，预算又低于当地同规格场地的底价，界面就要把差额讲清楚。这样两个人才有条件讨论，是减少桌数，还是保留宾客规模、换一种场地。</p>
-        <p>还有些问题，算对了钱也答不好。比如订户外场地，到店该问哪几件事？我让各城运营把行情、合同注意项和活动档期整理进知识库。系统先按城市和有效期检索，模型再结合新人的偏好，把相关材料写成提醒。打算办草坪仪式的人，可以拿着清单直接问场地方，下雨时能否改用室内厅，费用怎么约定。</p>
-        <p>在界面上，我保留了可调整的预算卡和能逐项勾选的待办。新人改了摄影预算，可以回头核对其他开支，也可以把那句关于雨天的提醒带去看场地。对我来说，方案能不能帮两个人一起做完这样一个决定，比读起来有多像专业顾问更重要。</p>
-      </div>
-    </details>
-    <details class="fn-entry" id="note-reviews-to-parts">
-      <summary><span class="fn-topic">消费品选品</span><span class="fn-title">一句「漏水」，工厂该改哪个零件？</span><span class="fn-icon" aria-hidden="true"></span></summary>
-      <div class="fn-prose">
-        <p>做北美宠物选品时，我从 Amazon 榜单和 FastMoss 的 TikTok Shop 数据里挑出值得看的商品。接下来我会花更多功夫弄清竞品买家遇到了什么问题，我们又能改动哪里。我习惯拿宠物饮水杯说明这件事。背包里按键被挤开、清洗后密封圈脱落，在评论里都可能只写成「漏水」。</p>
-        <p>我最初看到的分析会把两种情况合在一起，配上一张痛点占比图。选品同事很容易据此提出「加强密封」，可即便把垫圈加厚，背包里的按键仍然会被压开。我把使用场景、出问题的部位和买家描述的现象拆成三个字段。评论只说「包湿了」，部位那一栏就允许留空。</p>
-        <p>模型逐条读英文评论、给标签，每条都保留原始评论编号。去重以后用代码数各类问题涉及多少条评论，选品同事可以点回原文核对。评审时我还会请同事指给我看，这个分母究竟是哪批评论。某种抱怨占低星评论的两成，只能说明它在这批差评里常见，全体买家遇到问题的比例还得另找证据。</p>
-        <p>沿用饮水杯这个例子，交给工厂时，同一页报告上就可以列出两种不同的打样任务。一个样品检查按键在包内受压时会不会开启，另一个检查密封圈反复拆洗后能不能固定。两者都能试，都可能被样品推翻。能把一条含糊的差评缩小到一个可复现的问题，这套 AI 工具才算帮了选品的忙。</p>
-      </div>
-    </details>
-    <details class="fn-more">
-      <summary><span class="fn-closed">查看其余 4 篇笔记</span><span class="fn-open">收起其余 4 篇笔记</span><span class="fn-icon" aria-hidden="true"></span></summary>
-    <details class="fn-entry" id="note-which-pages-to-read">
-      <summary><span class="fn-topic">跨境获客</span><span class="fn-title">哪些越南语网页，值得让模型读？</span><span class="fn-icon" aria-hidden="true"></span></summary>
-      <div class="fn-prose">
-        <p>做 AI-LeadSonar 之前，我坐在外贸销售旁边，看他怎么查一家越南五金店。他会对一下地图上的电话和展会名录里的公司名，再翻到官网，找这家店平时把货卖给谁。前两步很快，真正费时间的是最后一步。一句越南语业务介绍里，可能藏着它做批发、零售还是设备维修的区别。</p>
-        <p>早期的做法是让模型读整个网页。看过几份输入，我发现我们在反复付钱翻译导航栏和页脚，同一家公司的名字换一种拼法还得再读一遍。我和研发先把电话号码、域名和公司名归一，再用地区、联系方式和明确的无关行业词做初筛。留给模型的是公司介绍和产品页里能说明生意性质的段落。</p>
-        <p>难点在于把规则定得刚刚好。货代有明确的业务描述，可以直接剔除。一家官网简陋的小店，只要地图上还能找到经营信息，就值得多看一眼。越南本地分销商的线上资料本来就参差不齐，若把网站做得好看当成实力信号，筛出来的会是另一批公司。</p>
-        <p>前置规则过滤了约 70% 的无效噪音。我更关心销售接过名单以后还要补多少功课。整套流程跑下来，人工筛客和背调耗时缩短了 60%，日均有效分销线索产出提升了 150%。后来每讨论要不要再加一次模型调用，我都会先问，它能替销售省下哪一步判断？</p>
-      </div>
-    </details>
-    <details class="fn-entry" id="note-one-question-per-email">
-      <summary><span class="fn-topic">跨境获客</span><span class="fn-title">一封开发信，只留一个问题</span><span class="fn-icon" aria-hidden="true"></span></summary>
-      <div class="fn-prose">
-        <p>我们给越南分销商发的传统模板信，回复率是 1.8%。接入模型以后，最先变好的是英语，最难变好的是开头。问候过后，依旧可以把收件人替换成任何一家五金店。站在采购的角度，他得自己读完整段供应商介绍，才知道这封信可能跟手头哪门生意有关。</p>
-        <p>我把销售获得过回复的邮件摊开看，发现值得借鉴的往往是很小的一句。假设公开资料写明对方为机械厂供应切割片，我会让模型围绕切割片提一个能兑现的建议，譬如提供常用规格的混批报价。对方的成本、库存和扩张计划都没有证据，写进去只会让销售在下一封回信里难以解释。</p>
-        <p>我把首封信收束成三个动作。先用买家能认出来的业务细节说明来意，再给出我方能提供的条件，最后只问一句「方便发您一份常用规格的报价单吗？」我把分级原文和草稿放在一起，销售确认承诺和品类都对得上，再决定是否发送。报价、寄样、约通话可以沿着对话慢慢推进。</p>
-        <p>做 A/B 测试时，我会区分标题、开场和最后那句请求各自在影响什么。打开了却没回复，要回头读正文。对方回信要求退订，销售也应单独记录。项目里，个性化开发信的回复率达到 4.2%，比模板高 2.4 个百分点。名单质量和文案一起发生了变化，不能把这段增量全算给一句话。能继续聊到具体规格，才是我最想读到的回信。</p>
-      </div>
-    </details>
-    <details class="fn-entry" id="note-premium-small-batches">
-      <summary><span class="fn-topic">消费品选品</span><span class="fn-title">一款狗玩具，值得为「更耐咬」加多少钱？</span><span class="fn-icon" aria-hidden="true"></span></summary>
-      <div class="fn-prose">
-        <p>在华铖做宠物用品时，我给自己设过一道选品题。假如一款狗玩具的差评集中在「很快咬破」，模型建议改用更硬的材料，这笔打样费该不该花？站在工厂一边，这个改法很清楚。站在狗主人一边，我更想知道他们当初为什么买它，狗又为什么愿意玩。</p>
-        <p>于是我把好评也放进改款评审。沿用这个例子，如果不少买家说狗喜欢软弹的手感、咬下去会响，我会请供应链先评估加固容易撕开的接缝，保留发声部件。遇到强咬合犬的反馈，还要回到原评论看犬型。有时把适用范围写清楚，就比为所有犬型改一套模具更划算。</p>
-        <p>工作台把反复出现的抱怨、原文和候选改法排在一起，我再同采购核算改料成本和改模周期。打出样品后，我会让运营试着用一句话解释买家多付的钱换来了什么。说得清，又能用实物演示，我们才有条件用小批量改款观察购买转化和首批留评，再决定下一单下多少。</p>
-        <p>这个项目里，改良单品的售价比同类产品高了 25%–30%。我关心这组数，也会继续算多收的钱能覆盖多少新增成本，以及当初想解决的抱怨有没有再出现。以后再评审 AI 选品报告，我会先看它能不能说明哪些体验要保住，哪一处值得改。等首批买家留下评论，我再回来看当初的判断。</p>
-      </div>
-    </details>
-    <details class="fn-entry" id="note-wedding-expo">
-      <summary><span class="fn-topic">备婚规划</span><span class="fn-title">保存了备婚方案的人，后来到展了吗？</span><span class="fn-icon" aria-hidden="true"></span></summary>
-      <div class="fn-prose">
-        <p>怎么判断一份 AI 备婚方案值得上线？看成稿时，大家很容易被一句贴心的话打动。我会先把样本里的婚期改成两个月后，再读一遍时间轴。如果第一条仍然提醒新人「提前八个月预订酒店」，后面写得再周全，这份计划的起点也已经错过了。</p>
-        <p>我和团队把不同城市、预算和婚期的需求整理成固定测试集，让每次改动回答同一批问题。总额加错、待办日期跑到过去，都可以直接判。要判断方案是否尊重新人的偏好，我会问自己，如果人家想租婚纱、把钱留给摄影，预算表和采购清单有没有一起跟着变？两处都改，才能说明这句话真正影响了方案。</p>
-        <p>上线后，我把保存、勾选待办、领票预约和实际到展核销分开看。新人保存了方案，说明愿意留下它。到了展会扫票，才能确认人真的来了。我们把对应城市当季展会的入口放进相应的采购待办。准备比较婚宴场地的人，可以带着桌数、预算和看场地的问题去预约，这个入口才有出现的理由。</p>
-        <p>项目迭代后，方案采纳率提升了 32%，到展商品转化率提升了 20%。每月复盘时，我仍会挑出被点踩的方案，和算法、城市运营沿着那次生成往回查。当地行情过了期，就更新资料。如果本地资料齐全却被通用攻略盖过去，就改检索排序。这比围着一条差评反复琢磨语气，更容易找到下一次该修的地方。</p>
-      </div>
-    </details>
-    </details>
-    </div>
-  </div>
-</section>
-
   <section id="about" class="career" aria-labelledby="career-title"><div class="wrap">
     <div class="section-head"><div><p class="overline"><span class="orange-line"></span>EXPERIENCE</p><h2 id="career-title">工作经历<span class="period">.</span></h2></div><p>从一线体验设计，到带队做 AI 产品。</p></div>
     <div class="career-list">
@@ -891,7 +700,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    document.querySelectorAll('.cw-heading, .approach-lead, .fn-heading, .section-head').forEach(heading => {
+    document.querySelectorAll('.cw-heading, .approach-lead, .section-head').forEach(heading => {
       const observer = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;
         heading.classList.add('entering-section');
@@ -1357,25 +1166,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 })();
 
 (() => {
-  const section = document.getElementById('thinking');
-  if (!section) return;
-
-  function openLinkedNote() {
-    const anchor = location.hash.slice(1);
-    if (!anchor.startsWith('note-')) return;
-    const entry = document.getElementById(anchor);
-    if (!entry || !section.contains(entry) || !entry.matches('details.fn-entry')) return;
-    const more = entry.closest('.fn-more');
-    if (more) more.open = true;
-    entry.open = true;
-    requestAnimationFrame(() => entry.scrollIntoView({ block: 'start', behavior: 'instant' }));
-  }
-
-  window.addEventListener('hashchange', openLinkedNote);
-  openLinkedNote();
-})();
-
-(() => {
   const section = document.getElementById('ai-toolkit');
   if (!section) return;
   const stage = section.querySelector('.kit-stage');
@@ -1404,7 +1194,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       else if (i === wrap(current - 1)) side = 'prev';
       else if (i === wrap(current + 1)) side = 'next';
       card.dataset.side = side;
-      card.querySelector('.kit-source').tabIndex = i === current ? 0 : -1;
       card.setAttribute('aria-hidden', String(i !== current));
       if (i === current) buttons[i].setAttribute('aria-current', 'true');
       else buttons[i].removeAttribute('aria-current');

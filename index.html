@@ -426,7 +426,11 @@ img{display:block;max-width:100%}
 .kit-name>span{font-size:13px;color:#efb18c}
 .kit-card h4{font-size:clamp(17px,1.4vw,20px);font-weight:550;line-height:1.5;margin:19px 0 7px}
 .kit-card>p{margin-top:20px;font-size:16px;line-height:1.75;color:#c6c4be;text-wrap:pretty}
-.kit-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 0;padding:23px 0 0}
+.kit-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;width:100%;margin-top:auto;padding-top:20px}
+.kit-source{font-size:13px;line-height:1.5;color:#c9b4a4;text-decoration:underline;text-underline-offset:.25em;padding-block:8px}
+.kit-source:hover,.kit-source:focus-visible{color:var(--orange)}
+.kit-ready .kit-card:not([data-side="current"]) .kit-source{visibility:hidden}
+.kit-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
 .kit-tags li{font-size:12px;line-height:1.4;color:#dcd9d0;border:1px solid #58564f;border-radius:15px;padding:4px 11px}
 .kit-ready .kit-stage{--card-width:min(48%,600px);display:grid;isolation:isolate;align-items:stretch;justify-items:center;grid-template-columns:1fr;gap:0;position:relative;touch-action:pan-y pinch-zoom}
 .kit-ready .kit-card{width:var(--card-width);grid-area:1/1;min-height:312px;opacity:0;transform:scale(.72);pointer-events:none;visibility:hidden;transition:transform .45s cubic-bezier(.22,.65,.23,1),opacity .3s,border-color .3s}
@@ -448,7 +452,7 @@ img{display:block;max-width:100%}
 @media(max-width:650px){
  .kit-ready .kit-stage{--card-width:91%}.kit-card{padding:21px;border-radius:12px}.kit-head h2{margin:10px 0}.kit-head .overline{font-size:11px}
  .kit-glyph{width:45px;height:45px}.kit-glyph svg{width:28px;height:28px}
- .kit-controls{gap:12px;margin-top:18px}.kit-tags{padding-top:19px}.kit-subtitle{max-width:32em;margin-inline:auto}
+ .kit-controls{gap:12px;margin-top:18px}.kit-card-foot{padding-top:15px}.kit-subtitle{max-width:32em;margin-inline:auto}
  .kit-ready .kit-card[data-side="prev"]{transform:perspective(750px) translateX(-34%) scale(.83) rotateY(22deg)}
  .kit-ready .kit-card[data-side="next"]{transform:perspective(750px) translateX(34%) scale(.83) rotateY(-22deg)}
  .kit-card h4{margin-top:14px}.kit-card>p{font-size:15px;line-height:1.7}
@@ -680,31 +684,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="kit-card-head"><span class="kit-count mono">01</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l12 7v14l-12 7-12-7V12z"/><path d="M14 14l12 7v14l-12 7-12-7V21zM34 14l12 7v14l-12 7-12-7V21z"/></svg></span></div>
       <div class="kit-name"><h3 lang="en">GPT</h3></div>
 <p>用 GPT-6.2 Astra 做复杂推理、产品研究和代码评审；日常迭代可用 GPT-6.2 Sol。</p>
-      <ul class="kit-tags" aria-label="适用任务"><li>GPT-6.2 Astra</li><li>GPT-6.2 Sol</li></ul>
+      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>GPT-6.2 Astra</li><li>GPT-6.2 Sol</li></ul>
+        <a class="kit-source" href="https://www.huangxiyuan.net/#tool-gpt" aria-label="查看黄锡源的 GPT 原文">黄锡源 · 原文</a></div>
     </article>
 <article class="kit-card" aria-label="Claude">
       <div class="kit-card-head"><span class="kit-count mono">02</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5v13m0 11v14M5 24h13m11 0h14M11 11l9 9m8 8l9 9m0-26l-9 9m-8 8l-9 9"/><circle cx="24" cy="24" r="6"/><path d="M18 5l3 10m13 3l8-3M15 31l-9 5m23-3l4 10"/></svg></span></div>
       <div class="kit-name"><h3 lang="en">Claude</h3></div>
 <p>用 Claude Fable 5.2 拆解复杂技术问题，用 Claude Opus 5.5 做架构评审与长任务规划。</p>
-      <ul class="kit-tags" aria-label="适用任务"><li>Fable 5.2</li><li>Opus 5.5</li></ul>
+      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>Fable 5.2</li><li>Opus 5.5</li></ul>
+        <a class="kit-source" href="https://www.huangxiyuan.net/#tool-claude" aria-label="查看黄锡源的 Claude 原文">黄锡源 · 原文</a></div>
     </article>
 <article class="kit-card" aria-label="Grok Bot">
       <div class="kit-card-head"><span class="kit-count mono">03</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38L39 7 27 38l-6-11-17 11zM21 27L39 7"/><path d="M6 18l9-7M9 25l9-7"/></svg></span></div>
       <div class="kit-name"><h3 lang="en">Grok Bot</h3></div>
-
-      <ul class="kit-tags" aria-label="适用任务"><li>Personal Agent</li><li>任务授权</li></ul>
+<p>定期信息整理与跨应用跟进</p>
+      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>Personal Agent</li><li>任务授权</li></ul>
+        <a class="kit-source" href="https://www.huangxiyuan.net/#tool-grok-bot" aria-label="查看黄锡源的 Grok Bot 原文">黄锡源 · 原文</a></div>
     </article>
 <article class="kit-card" aria-label="Gemini">
       <div class="kit-card-head"><span class="kit-count mono">04</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4c1.9 11 6 16.7 18 19-12 2.2-16 7-18 19-2.1-11.6-7-17.1-18-19 11.4-2.4 15.9-7.3 18-19z"/><path d="M38 3c.5 4 2.5 6 6 6.5-3.5.7-5.5 3-6 6.5-.8-3.6-2.2-5.9-6-6.5 3.7-.5 5.5-2.7 6-6.5z"/></svg></span></div>
       <div class="kit-name"><h3 lang="en">Gemini</h3></div>
-
-      <ul class="kit-tags" aria-label="适用任务"><li>Gemini 4 Carbon</li><li>多模态研究</li></ul>
+<p>对照文档、图表与界面截图</p>
+      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>Gemini 4 Carbon</li><li>多模态研究</li></ul>
+        <a class="kit-source" href="https://www.huangxiyuan.net/#tool-gemini" aria-label="查看黄锡源的 Gemini 原文">黄锡源 · 原文</a></div>
     </article>
 <article class="kit-card" aria-label="DeepSeek Harness">
       <div class="kit-card-head"><span class="kit-count mono">05</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="40" height="32" rx="4"/><path d="M4 16h40M11 23l6 5-6 5m11 0h9"/><path d="M9 12h1m3 0h1"/></svg></span></div>
       <div class="kit-name"><h3 lang="en">DeepSeek Harness</h3></div>
-
-      <ul class="kit-tags" aria-label="适用任务"><li>DeepSeek V4.1 Flash</li><li>执行轨迹</li></ul>
+<p>结合执行轨迹核验结果。</p>
+      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>DeepSeek V4.1 Flash</li><li>执行轨迹</li></ul>
+        <a class="kit-source" href="https://www.huangxiyuan.net/#tool-deepseek-harness" aria-label="查看黄锡源的 DeepSeek Harness 原文">黄锡源 · 原文</a></div>
     </article>
       </div>
       <div class="kit-controls" hidden>
@@ -1395,6 +1404,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       else if (i === wrap(current - 1)) side = 'prev';
       else if (i === wrap(current + 1)) side = 'next';
       card.dataset.side = side;
+      card.querySelector('.kit-source').tabIndex = i === current ? 0 : -1;
       card.setAttribute('aria-hidden', String(i !== current));
       if (i === current) buttons[i].setAttribute('aria-current', 'true');
       else buttons[i].removeAttribute('aria-current');

@@ -407,6 +407,54 @@ img{display:block;max-width:100%}
  .entering-section{animation:section-rise .55s cubic-bezier(.22,.75,.3,1) both}
  @keyframes section-rise{from{opacity:.45;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
+
+.kit{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(56px,6.4vw,102px);background:#10100f;border-bottom:1px solid var(--rule)}
+.kit::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 56%,#ff630f0e,transparent 62%),radial-gradient(circle,#aaa59b28 1px,transparent 1px) center/20px 20px;mask-image:linear-gradient(180deg,transparent,#000 36%,#000 80%,transparent)}
+.kit-head{text-align:center}
+.kit-head .overline{justify-content:center;color:#c6c5bd}
+.kit-head h2{font-weight:600;font-size:clamp(40px,4.15vw,72px);line-height:1.12;letter-spacing:-.06em;margin:13px 0}
+.kit-subtitle{color:#bcbab3;font-size:clamp(15px,1.25vw,18px);line-height:1.7;text-wrap:pretty}
+.kit-deck{margin-top:clamp(25px,3vw,50px)}
+.kit-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.kit-card{background:#1b1a18;border:1px solid #47433c;border-radius:14px;max-width:100%;padding:clamp(22px,2.4vw,38px);position:relative;display:flex;flex-direction:column;align-items:flex-start;color:var(--paper)}
+.kit-card-head{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.kit-count{font-size:12px;letter-spacing:.15em;color:#d0b8a8;line-height:1.4}
+.kit-glyph{display:grid;place-items:center;width:55px;height:55px;border:1px solid #aa663f;background:#1f1b17;border-radius:13px;color:#ff9158}
+.kit-glyph svg{width:32px;height:32px}
+.kit-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 13px;margin-top:9px}
+.kit-name h3{font:510 clamp(30px,3.3vw,53px)/1.05 Mona,Arial,sans-serif;letter-spacing:-.055em}
+.kit-name>span{font-size:13px;color:#efb18c}
+.kit-card h4{font-size:clamp(17px,1.4vw,20px);font-weight:550;line-height:1.5;margin:19px 0 7px}
+.kit-card>p{font-size:16px;line-height:1.75;color:#c6c4be;text-wrap:pretty}
+.kit-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 0;padding:23px 0 0}
+.kit-tags li{font-size:12px;line-height:1.4;color:#dcd9d0;border:1px solid #58564f;border-radius:15px;padding:4px 11px}
+.kit-ready .kit-stage{--card-width:min(48%,600px);display:grid;isolation:isolate;align-items:stretch;justify-items:center;grid-template-columns:1fr;gap:0;position:relative;touch-action:pan-y pinch-zoom}
+.kit-ready .kit-card{width:var(--card-width);grid-area:1/1;min-height:312px;opacity:0;transform:scale(.72);pointer-events:none;visibility:hidden;transition:transform .45s cubic-bezier(.22,.65,.23,1),opacity .3s,border-color .3s}
+.kit-ready .kit-card[data-side="current"]{visibility:visible;opacity:1;transform:none;z-index:3;border-color:#af6238;background:radial-gradient(ellipse at 80% 0%,#3c2a1d 0,transparent 48%),#1c1b19;box-shadow:0 18px 42px #0005;pointer-events:auto}
+.kit-ready .kit-card[data-side="prev"],.kit-ready .kit-card[data-side="next"]{visibility:visible;z-index:1;opacity:.56;background:#181816;pointer-events:auto;cursor:pointer}
+.kit-ready .kit-card[data-side="prev"]{transform:translateX(-83%) perspective(950px) rotateY(-40deg) scale(.67)}
+.kit-ready .kit-card[data-side="next"]{transform:translateX(83%) perspective(950px) rotateY(40deg) scale(.67)}
+.kit-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px}
+.kit-step{display:grid;place-items:center;color:var(--paper);width:42px;height:42px;border:1px solid #504c46;border-radius:50%;background:#181816}
+.kit-step i{display:block;width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);margin-left:-3px}
+.kit-prev i{transform:rotate(135deg);margin-left:3px}
+.kit-dots{display:flex;align-items:center;gap:0}
+.kit-dots button{height:42px;width:25px;position:relative;display:grid;place-items:center;padding:0}
+.kit-dots button::after{content:"";width:7px;height:7px;border-radius:9px;background:#77736a;transition:width .2s,background .2s}
+.kit-dots button[aria-current="true"]::after{width:18px;background:var(--orange)}
+.kit-step:hover{border-color:var(--orange);color:var(--orange)}
+@media(min-width:761px){.menu-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:900px){.kit-ready .kit-stage{--card-width:62%}.kit-ready .kit-card{min-height:318px}}
+@media(max-width:650px){
+ .kit-ready .kit-stage{--card-width:91%}.kit-card{padding:21px;border-radius:12px}.kit-head h2{margin:10px 0}.kit-head .overline{font-size:11px}
+ .kit-glyph{width:45px;height:45px}.kit-glyph svg{width:28px;height:28px}
+ .kit-controls{gap:12px;margin-top:18px}.kit-tags{padding-top:19px}.kit-subtitle{max-width:32em;margin-inline:auto}
+ .kit-ready .kit-card[data-side="prev"]{transform:perspective(750px) translateX(-34%) scale(.83) rotateY(22deg)}
+ .kit-ready .kit-card[data-side="next"]{transform:perspective(750px) translateX(34%) scale(.83) rotateY(-22deg)}
+ .kit-card h4{margin-top:14px}.kit-card>p{font-size:15px;line-height:1.7}
+}
+@media(max-width:368px){.kit-ready .kit-stage{--card-width:98%}.kit-card{padding:18px}.kit-name h3{font-size:28px}}
+@media print{.kit{background:none;padding-block:20px}.kit-controls{display:none}.kit.kit-ready .kit-stage{display:block}.kit.kit-ready .kit-card{width:100%;display:block;visibility:visible;opacity:1;transform:none;margin-block:12px;min-height:0;break-inside:avoid}.kit-glyph{display:none}}
 </style>
 <script type="text/plain" id="mona-license">
 Copyright 2022 The Mona Sans Project Authors (https://github.com/github/mona-sans), with Reserved Font Name "Mona"
@@ -510,13 +558,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <header class="mast" id="top">
   <div class="wrap mast-in">
     <a class="brand" href="#home" aria-label="TEDPM 首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>TEDPM<span class="brand-point">.</span></a>
-    <nav class="topnav" aria-label="主导航"><a href="#projects">精选案例</a><a href="#thinking">产品笔记</a><a href="#about">工作经历</a></nav>
+    <nav class="topnav" aria-label="主导航"><a href="#projects">精选案例</a><a href="#ai-toolkit">AI 武器库</a><a href="#thinking">产品笔记</a><a href="#about">工作经历</a></nav>
     <div class="mast-actions"><span class="nav-clock mono"><span>GMT+8</span> <time id="clock" aria-label="北京时间"></time></span><a class="contact-pill" href="#contact">联系我<span class="mail-icon" aria-hidden="true"></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="打开导航菜单"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
     </div>
   </div>
   <nav id="menu-panel" class="menu-panel" aria-label="网站目录" hidden><div class="wrap menu-grid">
-    <a href="#projects"><span>精选案例</span><small>Selected work</small></a><a href="#arsenal"><span>产品方法</span><small>Approach</small></a><a href="#thinking"><span>产品笔记</span><small>Field notes</small></a><a href="#about"><span>工作经历</span><small>Experience</small></a><a href="#contact"><span>联系我</span><small>Contact</small></a>
+    <a href="#projects"><span>精选案例</span><small>Selected work</small></a><a href="#arsenal"><span>产品方法</span><small>Approach</small></a><a href="#ai-toolkit"><span>AI 武器库</span><small>AI toolkit</small></a><a href="#thinking"><span>产品笔记</span><small>Field notes</small></a><a href="#about"><span>工作经历</span><small>Experience</small></a><a href="#contact"><span>联系我</span><small>Contact</small></a>
   </div></nav>
 </header>
 <main id="main">
@@ -621,6 +669,59 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <article><span class="principle-icon waves" aria-hidden="true"></span><div><h3>让一线的人参与评测</h3><p>销售每周复核买家分级。出现分歧时，我们逐条追到原始资料，找出是信息缺失、分级标准含糊，还是模型读错了。</p></div></article>
     </div>
   </div></section>
+  <section id="ai-toolkit" class="kit" aria-labelledby="kit-title">
+  <div class="wrap">
+    <header class="kit-head"><p class="overline"><span class="orange-line"></span>AI TOOLKIT</p>
+      <h2 id="kit-title">AI 武器库<span class="period">.</span></h2>
+      <p class="kit-subtitle">按任务选工具。从筛选买家、核对预算，到把访谈整理成下一轮能验证的问题。</p></header>
+    <div class="kit-deck" aria-label="六种 AI 工具">
+      <div class="kit-stage">
+        <article class="kit-card" aria-label="GPT">
+      <div class="kit-card-head"><span class="kit-count mono">01 / 06</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l12 7v14l-12 7-12-7V12z"/><path d="M14 14l12 7v14l-12 7-12-7V21zM34 14l12 7v14l-12 7-12-7V21z"/></svg></span></div>
+      <div class="kit-name"><h3 lang="en">GPT</h3><span>产品研究</span></div>
+      <h4>把销售经验写成评分卡</h4><p>从销售对好买家的描述中提取分级条件，再用批发商和维修商的资料做对照，检查评分卡能否区分两者。</p>
+      <ul class="kit-tags" aria-label="适用任务"><li>买家画像</li><li>评测样本</li></ul>
+    </article>
+<article class="kit-card" aria-label="Claude">
+      <div class="kit-card-head"><span class="kit-count mono">02 / 06</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5v13m0 11v14M5 24h13m11 0h14M11 11l9 9m8 8l9 9m0-26l-9 9m-8 8l-9 9"/><circle cx="24" cy="24" r="6"/><path d="M18 5l3 10m13 3l8-3M15 31l-9 5m23-3l4 10"/></svg></span></div>
+      <div class="kit-name"><h3 lang="en">Claude</h3><span>方案评审</span></div>
+      <h4>为备婚方案划清分工</h4><p>把新人预算、当地行情和婚礼偏好拆成三类输入。逐项检查哪些金额需要精确计算，哪些推荐需要附上当地资料。</p>
+      <ul class="kit-tags" aria-label="适用任务"><li>架构评审</li><li>异常分支</li></ul>
+    </article>
+<article class="kit-card" aria-label="Grok Bot">
+      <div class="kit-card-head"><span class="kit-count mono">03 / 06</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38L39 7 27 38l-6-11-17 11zM21 27L39 7"/><path d="M6 18l9-7M9 25l9-7"/></svg></span></div>
+      <div class="kit-name"><h3 lang="en">Grok Bot</h3><span>信息跟踪</span></div>
+      <h4>跟进一个值得验证的选品假设</h4><p>围绕一种宠物用品整理公开讨论，保留原帖和日期，把反复出现的抱怨列成清单，便于下一轮查证。</p>
+      <ul class="kit-tags" aria-label="适用任务"><li>定期跟进</li><li>原始出处</li></ul>
+    </article>
+<article class="kit-card" aria-label="Gemini">
+      <div class="kit-card-head"><span class="kit-count mono">04 / 06</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4c1.9 11 6 16.7 18 19-12 2.2-16 7-18 19-2.1-11.6-7-17.1-18-19 11.4-2.4 15.9-7.3 18-19z"/><path d="M38 3c.5 4 2.5 6 6 6.5-3.5.7-5.5 3-6 6.5-.8-3.6-2.2-5.9-6-6.5 3.7-.5 5.5-2.7 6-6.5z"/></svg></span></div>
+      <div class="kit-name"><h3 lang="en">Gemini</h3><span>多模态分析</span></div>
+      <h4>把差评和商品图片放在一起看</h4><p>将买家描述的漏水位置与商品结构图对照，标出文字和图片能相互印证的细节，以及还需要拿到样品确认的地方。</p>
+      <ul class="kit-tags" aria-label="适用任务"><li>图文对照</li><li>证据核查</li></ul>
+    </article>
+<article class="kit-card" aria-label="DeepSeek Harness">
+      <div class="kit-card-head"><span class="kit-count mono">05 / 06</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="40" height="32" rx="4"/><path d="M4 16h40M11 23l6 5-6 5m11 0h9"/><path d="M9 12h1m3 0h1"/></svg></span></div>
+      <div class="kit-name"><h3 lang="en">DeepSeek Harness</h3><span>原型验收</span></div>
+      <h4>让预算计算的改动可以复测</h4><p>在开发环境里用固定样例检验预算模块。对照输入、预期金额和实际输出，查看哪一步改动影响了最终合计。</p>
+      <ul class="kit-tags" aria-label="适用任务"><li>测试用例</li><li>执行记录</li></ul>
+    </article>
+<article class="kit-card" aria-label="Typeless">
+      <div class="kit-card-head"><span class="kit-count mono">06 / 06</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 23v3m5-10v18m5-23v27m5-32v38m5-31v23m5-19v15m5-24v31m5-23v15m5-10v5"/></svg></span></div>
+      <div class="kit-name"><h3 lang="en">Typeless</h3><span>语音整理</span></div>
+      <h4>把访谈口述整理成需求线索</h4><p>访谈后口述现场观察，整理时分别记录买家原话、产品判断和待确认的问题，形成下一次跟进的提纲。</p>
+      <ul class="kit-tags" aria-label="适用任务"><li>访谈纪要</li><li>需求提纲</li></ul>
+    </article>
+      </div>
+      <div class="kit-controls" hidden>
+        <button type="button" class="kit-step kit-prev" aria-label="上一个工具"><i aria-hidden="true"></i></button>
+        <div class="kit-dots" role="group" aria-label="选择工具"></div>
+        <button type="button" class="kit-step kit-next" aria-label="下一个工具"><i aria-hidden="true"></i></button>
+      </div>
+      <p class="sr-only kit-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+</section>
   <section id="thinking" aria-labelledby="field-notes-heading">
   <div class="wrap">
     <header class="fn-heading">
@@ -1269,6 +1370,82 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   window.addEventListener('hashchange', openLinkedNote);
   openLinkedNote();
+})();
+
+(() => {
+  const section = document.getElementById('ai-toolkit');
+  if (!section) return;
+  const stage = section.querySelector('.kit-stage');
+  const cards = [...stage.querySelectorAll('.kit-card')];
+  const dots = section.querySelector('.kit-dots');
+  const controls = section.querySelector('.kit-controls');
+  const status = section.querySelector('.kit-status');
+  const names = cards.map(card => card.querySelector('h3').textContent);
+  if (cards.length < 2) return;
+
+  let current = 0;
+  const wrap = index => (index + cards.length) % cards.length;
+  const buttons = names.map((name, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', '查看 ' + name);
+    dot.addEventListener('click', () => show(index));
+    dots.append(dot);
+    return dot;
+  });
+  function show(index, announce = true) {
+    current = wrap(index);
+    cards.forEach((card, i) => {
+      let side = 'hidden';
+      if (i === current) side = 'current';
+      else if (i === wrap(current - 1)) side = 'prev';
+      else if (i === wrap(current + 1)) side = 'next';
+      card.dataset.side = side;
+      card.setAttribute('aria-hidden', String(i !== current));
+      if (i === current) buttons[i].setAttribute('aria-current', 'true');
+      else buttons[i].removeAttribute('aria-current');
+    });
+    if (announce) status.textContent = names[current] + '，第 ' + (current + 1) + ' 项，共 ' + cards.length + ' 项';
+  }
+  section.querySelector('.kit-prev').addEventListener('click', () => show(current - 1));
+  section.querySelector('.kit-next').addEventListener('click', () => show(current + 1));
+  section.addEventListener('keydown', event => {
+    const keys = {ArrowLeft:current-1, ArrowRight:current+1, Home:0, End:cards.length-1};
+    if (!Object.hasOwn(keys, event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    show(keys[event.key]);
+    if (dots.contains(document.activeElement)) buttons[current].focus({preventScroll:true});
+  });
+
+  let start = null;
+  let suppressClickUntil = 0;
+  stage.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.pointerType !== 'mouse')
+      start = {x:event.clientX, y:event.clientY, id:event.pointerId};
+  });
+  stage.addEventListener('pointercancel', () => { start = null; });
+  stage.addEventListener('pointerup', event => {
+    if (!start || event.pointerId !== start.id) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) < 36 || Math.abs(dx) < 1.4 * Math.abs(dy)) return;
+    suppressClickUntil = performance.now() + 450;
+    show(current + (dx < 0 ? 1 : -1));
+  });
+  stage.addEventListener('click', event => {
+    if (performance.now() < suppressClickUntil) return;
+    const index = cards.indexOf(event.target.closest('.kit-card'));
+    if (index >= 0 && index !== current) show(index);
+  });
+
+  show(0, false);
+  section.classList.add('kit-ready');
+  controls.hidden = false;
+  stage.tabIndex = 0;
+  stage.setAttribute('role','region');
+  stage.setAttribute('aria-roledescription','轮播');
+  stage.setAttribute('aria-label','AI 工具卡片，可用左右方向键切换');
 })();
 </script>
 </body></html>

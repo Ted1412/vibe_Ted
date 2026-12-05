@@ -322,25 +322,19 @@ img{display:block;max-width:100%}
 .kit-deck{margin-top:clamp(25px,3vw,50px)}
 .kit-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
 .kit-card{background:#1b1a18;border:1px solid #47433c;border-radius:14px;max-width:100%;padding:clamp(22px,2.4vw,38px);position:relative;display:flex;flex-direction:column;align-items:flex-start;color:var(--paper)}
-.kit-card-head{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.kit-count{font-size:12px;letter-spacing:.15em;color:#d0b8a8;line-height:1.4}
-.kit-glyph{display:grid;place-items:center;width:55px;height:55px;border:1px solid #aa663f;background:#1f1b17;border-radius:13px;color:#ff9158}
-.kit-glyph svg{width:32px;height:32px}
-.kit-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 13px;margin-top:9px}
-.kit-name h3{font:510 clamp(30px,3.3vw,53px)/1.05 Mona,Arial,sans-serif;letter-spacing:-.055em}
-.kit-name>span{font-size:13px;color:#efb18c}
-.kit-card h4{font-size:clamp(17px,1.4vw,20px);font-weight:550;line-height:1.5;margin:19px 0 7px}
-.kit-card>p{margin-top:20px;font-size:16px;line-height:1.75;color:#c6c4be;text-wrap:pretty}
-.kit-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;width:100%;margin-top:auto;padding-top:20px}
-.kit-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
-.kit-tags li{font-size:12px;line-height:1.4;color:#dcd9d0;border:1px solid #58564f;border-radius:15px;padding:4px 11px}
-.kit-ready .kit-stage{--card-width:min(48%,600px);display:grid;isolation:isolate;align-items:stretch;justify-items:center;grid-template-columns:1fr;gap:0;position:relative;touch-action:pan-y pinch-zoom}
+.kit-card h3{font:600 clamp(22px,2.25vw,34px)/1.38 var(--cjk);letter-spacing:-.045em;text-wrap:balance}
+.kit-count{font-size:.65em;font-weight:500;color:#ff995c;letter-spacing:.04em;white-space:nowrap}
+.method-lead{margin:15px 0 0;color:#ece5dc;font-size:clamp(16px,1.3vw,20px);line-height:1.65}
+.method-points{margin:20px 0 0;padding:17px 0 0 1.15em;border-top:1px solid #4d443c;color:#cac7c0;font-size:16px;line-height:1.8}
+.method-points li::marker{color:var(--orange)}.method-points li+li{margin-top:12px}
+.method-points strong{color:var(--paper);font-weight:620}
+.kit-ready .kit-stage{--card-width:min(63%,800px);display:grid;isolation:isolate;align-items:stretch;justify-items:center;grid-template-columns:1fr;gap:0;position:relative;touch-action:pan-y pinch-zoom}
 .kit-ready .kit-card{width:var(--card-width);grid-area:1/1;min-height:312px;opacity:0;transform:scale(.72);pointer-events:none;visibility:hidden;transition:transform .45s cubic-bezier(.22,.65,.23,1),opacity .3s,border-color .3s}
 .kit-ready .kit-card[data-side="current"]{visibility:visible;opacity:1;transform:none;z-index:3;border-color:#af6238;background:radial-gradient(ellipse at 80% 0%,#3c2a1d 0,transparent 48%),#1c1b19;box-shadow:0 18px 42px #0005;pointer-events:auto}
 .kit-ready .kit-card[data-side="prev"],.kit-ready .kit-card[data-side="next"]{visibility:visible;z-index:1;opacity:.56;background:#181816;pointer-events:auto;cursor:pointer}
 .kit-ready .kit-card[data-side="prev"]{transform:translateX(-83%) perspective(950px) rotateY(-40deg) scale(.67)}
 .kit-ready .kit-card[data-side="next"]{transform:translateX(83%) perspective(950px) rotateY(40deg) scale(.67)}
-.kit-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px}
+.kit-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 18px}
 .kit-step{display:grid;place-items:center;color:var(--paper);width:42px;height:42px;border:1px solid #504c46;border-radius:50%;background:#181816}
 .kit-step i{display:block;width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);margin-left:-3px}
 .kit-prev i{transform:rotate(135deg);margin-left:3px}
@@ -349,16 +343,15 @@ img{display:block;max-width:100%}
 .kit-dots button::after{content:"";width:7px;height:7px;border-radius:9px;background:#77736a;transition:width .2s,background .2s}
 .kit-dots button[aria-current="true"]::after{width:18px;background:var(--orange)}
 .kit-step:hover{border-color:var(--orange);color:var(--orange)}
-@media(max-width:900px){.kit-ready .kit-stage{--card-width:62%}.kit-ready .kit-card{min-height:318px}}
+@media(max-width:900px){.kit-ready .kit-stage{--card-width:79%}.kit-ready .kit-card{min-height:318px}}
 @media(max-width:650px){
- .kit-ready .kit-stage{--card-width:91%}.kit-card{padding:21px;border-radius:12px}.kit-head h2{margin:10px 0}.kit-head .overline{font-size:11px}
- .kit-glyph{width:45px;height:45px}.kit-glyph svg{width:28px;height:28px}
- .kit-controls{gap:12px;margin-top:18px}.kit-card-foot{padding-top:15px}.kit-subtitle{max-width:32em;margin-inline:auto}
- .kit-ready .kit-card[data-side="prev"]{transform:perspective(750px) translateX(-34%) scale(.83) rotateY(22deg)}
- .kit-ready .kit-card[data-side="next"]{transform:perspective(750px) translateX(34%) scale(.83) rotateY(-22deg)}
- .kit-card h4{margin-top:14px}.kit-card>p{font-size:15px;line-height:1.7}
+ .kit{padding-block:48px}.kit-deck{margin-top:17px}
+ .kit-ready .kit-stage{--card-width:100%}
+ .kit-ready .kit-card:not([data-side="current"]){display:none}
+ .kit-card{padding:20px 17px;border-radius:12px}
+ .kit-controls{margin:0 0 14px;gap:12px}
+ .method-points{font-size:16px;line-height:1.75;padding-top:15px;margin-top:15px}
 }
-@media(max-width:368px){.kit-ready .kit-stage{--card-width:98%}.kit-card{padding:18px}.kit-name h3{font-size:28px}}
 @media print{.kit{background:none;padding-block:20px}.kit-controls{display:none}.kit.kit-ready .kit-stage{display:block}.kit.kit-ready .kit-card{width:100%;display:block;visibility:visible;opacity:1;transform:none;margin-block:12px;min-height:0;break-inside:avoid}.kit-glyph{display:none}}
 </style>
 <script type="text/plain" id="mona-license">
@@ -463,13 +456,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <header class="mast" id="top">
   <div class="wrap mast-in">
     <a class="brand" href="#home" aria-label="TEDPM 首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>TEDPM<span class="brand-point">.</span></a>
-    <nav class="topnav" aria-label="主导航"><a href="#projects">项目经历</a><a href="#ai-toolkit">AI 产品方法</a><a href="#about">工作经历</a></nav>
+    <nav class="topnav" aria-label="主导航"><a href="#projects">项目经历</a><a href="#ai-toolkit">AI 产品方法论</a><a href="#about">工作经历</a></nav>
     <div class="mast-actions"><span class="nav-clock mono"><span>GMT+8</span> <time id="clock" aria-label="北京时间"></time></span><a class="contact-pill" href="#contact">联系我<span class="mail-icon" aria-hidden="true"></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="打开导航菜单"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
     </div>
   </div>
   <nav id="menu-panel" class="menu-panel" aria-label="网站目录" hidden><div class="wrap menu-grid">
-    <a href="#projects"><span>项目经历</span><small>Selected work</small></a><a href="#arsenal"><span>个人优势</span><small>Strengths</small></a><a href="#ai-toolkit"><span>AI 产品方法</span><small>AI methods</small></a><a href="#about"><span>工作经历</span><small>Experience</small></a><a href="#contact"><span>联系我</span><small>Contact</small></a>
+    <a href="#projects"><span>项目经历</span><small>Selected work</small></a><a href="#arsenal"><span>个人优势</span><small>Strengths</small></a><a href="#ai-toolkit"><span>AI 产品方法论</span><small>AI methodology</small></a><a href="#about"><span>工作经历</span><small>Experience</small></a><a href="#contact"><span>联系我</span><small>Contact</small></a>
   </div></nav>
 </header>
 <main id="main">
@@ -579,47 +572,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div></section>
   <section id="ai-toolkit" class="kit" aria-labelledby="kit-title">
   <div class="wrap">
-    <header class="kit-head"><p class="overline"><span class="orange-line"></span>AI METHODS</p>
-      <h2 id="kit-title">AI 产品方法</h2>
-      <p class="kit-subtitle">从线索分级到备婚预算，按成本、准确性和业务目标选择模型、知识库与规则。</p></header>
-    <div class="kit-deck" aria-label="五种 AI 产品方法">
-      <div class="kit-stage">
-        <article class="kit-card" aria-label="LLM">
-      <div class="kit-card-head"><span class="kit-count mono">01</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l12 7v14l-12 7-12-7V12z"/><path d="M14 14l12 7v14l-12 7-12-7V21zM34 14l12 7v14l-12 7-12-7V21z"/></svg></span></div>
-      <div class="kit-name"><h3 lang="en">LLM</h3></div>
-<p>在越南五金获客中提取买家业态和品类匹配度，在北美宠物选品中归纳竞品差评，并保留评论原文作为改良依据。</p>
-      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>线索分级</li><li>差评聚类</li></ul></div>
-    </article>
-<article class="kit-card" aria-label="Prompt Engineering">
-      <div class="kit-card-head"><span class="kit-count mono">02</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5v13m0 11v14M5 24h13m11 0h14M11 11l9 9m8 8l9 9m0-26l-9 9m-8 8l-9 9"/><circle cx="24" cy="24" r="6"/><path d="M18 5l3 10m13 3l8-3M15 31l-9 5m23-3l4 10"/></svg></span></div>
-      <div class="kit-name"><h3 lang="en">Prompt Engineering</h3></div>
-<p>将买家分级标准写入提示词，用销售每周的抽检结果校准画像。对高意向买家生成个性化开发信，分别测试标题、开头和行动邀请。</p>
-      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>画像校准</li><li>A/B 测试</li></ul></div>
-    </article>
-<article class="kit-card" aria-label="RAG">
-      <div class="kit-card-head"><span class="kit-count mono">03</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38L39 7 27 38l-6-11-17 11zM21 27L39 7"/><path d="M6 18l9-7M9 25l9-7"/></svg></span></div>
-      <div class="kit-name"><h3 lang="en">RAG</h3></div>
-<p>按城市组织本地行情与消费避坑资料，让备婚方案引用对应城市的知识。根据用户反馈和失败案例，逐步修正检索策略。</p>
-      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>分城市知识库</li><li>检索增强生成</li></ul></div>
-    </article>
-<article class="kit-card" aria-label="规则引擎">
-      <div class="kit-card-head"><span class="kit-count mono">04</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4c1.9 11 6 16.7 18 19-12 2.2-16 7-18 19-2.1-11.6-7-17.1-18-19 11.4-2.4 15.9-7.3 18-19z"/><path d="M38 3c.5 4 2.5 6 6 6.5-3.5.7-5.5 3-6 6.5-.8-3.6-2.2-5.9-6-6.5 3.7-.5 5.5-2.7 6-6.5z"/></svg></span></div>
-      <div class="kit-name"><h3 lang="en">规则引擎</h3></div>
-<p>用地域、行业词和联系方式完整性过滤无效线索，减少模型调用。在备婚规划中，由规则引擎计算预算。</p>
-      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>前置筛选</li><li>预算核算</li></ul></div>
-    </article>
-<article class="kit-card" aria-label="AI 评测">
-      <div class="kit-card-head"><span class="kit-count mono">05</span><span class="kit-glyph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="40" height="32" rx="4"/><path d="M4 16h40M11 23l6 5-6 5m11 0h9"/><path d="M9 12h1m3 0h1"/></svg></span></div>
-      <div class="kit-name"><h3 lang="en">AI 评测</h3></div>
-<p>用 Golden Set 和评分卡检验备婚方案的准确性、预算合理性、个性化与幻觉。上线后再看采纳率、点踩反馈与到展转化。</p>
-      <div class="kit-card-foot"><ul class="kit-tags" aria-label="适用任务"><li>离线评测</li><li>业务指标</li></ul></div>
-    </article>
-      </div>
+    <header class="kit-head"><p class="overline"><span class="orange-line"></span>AI PRODUCT METHODOLOGY</p>
+      <h2 id="kit-title">AI 产品方法论</h2></header>
+    <div class="kit-deck" aria-label="AI 产品方法论的四个部分">
       <div class="kit-controls" hidden>
-        <button type="button" class="kit-step kit-prev" aria-label="上一种方法"><i aria-hidden="true"></i></button>
-        <div class="kit-dots" role="group" aria-label="选择方法"></div>
-        <button type="button" class="kit-step kit-next" aria-label="下一种方法"><i aria-hidden="true"></i></button>
+        <button type="button" class="kit-step kit-prev" aria-label="上一张卡片"><i aria-hidden="true"></i></button>
+        <div class="kit-dots" role="group" aria-label="选择方法论卡片"></div>
+        <button type="button" class="kit-step kit-next" aria-label="下一张卡片"><i aria-hidden="true"></i></button>
       </div>
+      <div class="kit-stage"><article class="kit-card" aria-labelledby="method-1">
+        <h3 id="method-1"><span class="kit-count mono">01 / </span>选场景：算清投入和回报</h3>
+        <p class="method-lead">最贵的踩坑，是拿大模型去干几行代码就能干好的活。</p>
+        <ul class="method-points"><li><strong>看犯错成本：</strong> 写文案、找灵感这类错了无伤大雅的活，直接让 AI 生成；但算账、发客户邮件这类不能出错的活，必须加上人工把关或硬性规则兜底。</li>
+<li><strong>看检查快不快：</strong> 好场景都是“做起来很难，但一眼就能看出对错”。如果核对 AI 的结果比自己重做还累，用户很快就会放弃。</li>
+<li><strong>看价值够不够大：</strong> 仅仅省下 10% 时间的工具很难卖上价。能帮普通人干专家的活，或者直接包办整个业务环节，才更有商业价值。</li></ul>
+      </article>
+<article class="kit-card" aria-labelledby="method-2">
+        <h3 id="method-2"><span class="kit-count mono">02 / </span>做产品：用确定的流程，管住不确定的 AI</h3>
+        <p class="method-lead">真正好用的 AI 产品，往往看不到对话框。</p>
+        <ul class="method-points"><li><strong>别让用户学提问：</strong> 空白对话框其实门槛很高，大多数人不知道怎么写提示词。高频需求应该直接做成按钮、选项和表单，让用户点一下就能用。</li>
+<li><strong>大流程写死，小环节用 AI：</strong> 别指望一段提示词包打天下。用确定性的程序把业务步骤锁死，只在需要理解、推理和生成的关键节点请 AI 出手；同时把“做判断”和“写内容”拆开，防止它越跑越偏。</li>
+<li><strong>喂对资料比会提问更重要：</strong> 决定 AI 表现上限的，往往不是提示词写得多华丽，而是你有没有在它干活的那一刻，把最干净、最准确的业务背景资料递给它。</li></ul>
+      </article>
+<article class="kit-card" aria-labelledby="method-3">
+        <h3 id="method-3"><span class="kit-count mono">03 / </span>控质量：用标准说话，不凭感觉调优</h3>
+        <p class="method-lead">界面上的“点赞”和“点踩”，往往最不靠谱。</p>
+        <ul class="method-points"><li><strong>先立考卷，再调效果：</strong> 动手前先攒一套覆盖常见和极端情况的“标准题库”。每次调整策略都拿题库跑一遍，告别凭感觉盲调。</li>
+<li><strong>上线前层层把关：</strong> 格式用程序查，逻辑和质量用更强的模型自动打分；上线前先拿真实数据在后台悄悄跑一遍对比，确认变好了再放给用户。</li>
+<li><strong>看用户的真实动作：</strong> 别只盯着点赞数，要看最终采纳率、用户改了多少字才发出去、以及重试了多少次。线上每踩一个坑，修好后都收进题库，确保绝不犯第二次。</li></ul>
+      </article>
+<article class="kit-card" aria-labelledby="method-4">
+        <h3 id="method-4"><span class="kit-count mono">04 / </span>商业与护城河：从“卖工具”转向“卖结果”</h3>
+        <p class="method-lead">大模型很快会像水电一样便宜，真正的壁垒不是“用什么模型”，而是“懂什么叫好结果”。</p>
+        <ul class="method-points"><li><strong>从按人头收费，转向按结果收费：</strong> 传统软件按账号数量收钱，但 AI 的价值本来就是帮企业省人。未来的商业模式，会直接按解决的问题数、带来的实际业务结果来收费。</li>
+<li><strong>模型之外的三道防线：</strong> 当大家都能用上一样强的大模型时，能拉开差距的只有三件事——越用越懂用户的历史数据、深度融入日常的工作流，以及你对这个行业“好结果”的独家判断标准。</li></ul>
+      </article></div>
       <p class="sr-only kit-status" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
   </div>
@@ -1255,7 +1242,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   stage.tabIndex = 0;
   stage.setAttribute('role','region');
   stage.setAttribute('aria-roledescription','轮播');
-  stage.setAttribute('aria-label','AI 产品方法卡片，可用左右方向键切换');
+  stage.setAttribute('aria-label','AI 产品方法论卡片，可用左右方向键切换');
 })();
 </script>
 </body></html>

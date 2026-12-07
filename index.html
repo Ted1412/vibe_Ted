@@ -138,6 +138,9 @@ img{display:block;max-width:100%}
 @media(min-width:1650px){.portrait{width:calc(50% + 165px)}}
 @media(max-width:1050px){.topnav{gap:20px;margin-right:0}.mast-actions{gap:13px}.nav-clock{display:none}.hero-copy{width:53%}.hero-in{min-height:clamp(570px,78svh,705px)}.hero h1{font-size:clamp(105px,13.1vw,155px)}.hero-summary{max-width:26em}.hero-registration{width:37%}}
 @media(max-width:760px){.mast-in{min-height:61px}.topnav{display:none}.mast-actions{margin-left:auto}.brand{font-size:22px}.brand-mark{transform:scale(.9) skew(-13deg);margin-right:6px}.hero-in{min-height:580px;padding-block:43px}.hero-kicker{font-size:11px;letter-spacing:.08em;margin-bottom:28px}.hero h1{font-size:clamp(91px,16vw,119px)}.hero-copy{width:57%}.hero-summary{font-size:15px}.portrait{width:68%}.hero-registration{width:30%;top:25px;bottom:25px}.hero-caption{bottom:34px;font-size:11px}.proof-in{grid-template-columns:1fr 4fr}.proof-label{display:block;font-size:10px}.proof-label .plusmark{display:none}.stats>div{padding-left:18px}.stats dt{font-size:12px}.section-head{align-items:start;flex-direction:column;gap:12px}.section-head h2{margin-top:13px}.contact-main{align-items:start;flex-direction:column;gap:32px}.mailbox{padding:0}.menu-grid{grid-template-columns:1fr;padding-block:8px;gap:0}.menu-grid a{display:flex;align-items:center;justify-content:space-between;padding-block:13px;border-bottom:1px solid var(--rule)}.menu-grid a:last-child{border:0}}
+@media screen and (min-width:561px) and (max-width:760px){
+  .portrait{width:43%}
+}
 @media(max-width:560px){
   .mast-in{gap:12px}.mast-actions{gap:8px}.contact-pill{min-height:35px;font-size:13px;padding:7px 13px;gap:9px}.menu-toggle{height:36px;width:36px}
   .hero-in{min-height:clamp(660px,calc(100svh - 62px),778px);align-items:flex-end;padding-top:270px;padding-bottom:31px}
@@ -433,6 +436,9 @@ img{display:block;max-width:100%}
   box-shadow: inset 3px 0 var(--accent);
 }
 .method-row details[open] summary { color: var(--accent); }
+@media screen {
+  .method-row details[open] summary [lang="en"] { color: var(--accent-light); }
+}
 .method-row details[open] summary::after { transform: translateY(-25%) rotate(225deg); }
 .method-row details:not([open]) summary:hover { background: var(--surface); }
 .method-row summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -481,6 +487,12 @@ img{display:block;max-width:100%}
 #projects .metric>p{margin:0;padding:2px 15px 14px;color:#e1d6db;font-size:14px;line-height:1.65}
 @media(max-width:560px){.hero-copy .education{gap:10px}.hero-copy .education dl{display:grid;gap:2px}#projects .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#projects .metric:only-child{grid-column:1/-1}}
 .tool-stack{background:#141413}
+@media screen and (max-width:560px){
+  #projects .metric-grid:not(:has(.metric[open])){align-items:stretch}
+}
+@media screen and (max-width:357px){
+  #projects .metric summary{padding-inline:8px}
+}
 .tool-stack .kit-head,.strengths .kit-head{text-align:left}
 .tool-stack .kit-head .overline,.strengths .kit-head .overline{justify-content:flex-start}
 .tool-stack .tool-head{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:12px}
@@ -1503,12 +1515,20 @@ SOFTWARE.
     });
   });
   section.querySelector(".cw-panels").dataset.enhanced = "true";
-  select(Math.max(0,indexForHash()));
-  window.addEventListener("hashchange", () => {
+  function restoreProject() {
     const index = indexForHash();
-    const next = Math.max(0, index);
+    const remembered = panels.findIndex(panel => panel.id === history.state?.projectId);
+    const next = index >= 0 ? index : remembered >= 0 ? remembered : current;
     if (next !== current) select(next);
-    if (index >= 0) tablist.scrollIntoView({block:"start"});
+    if (index < 0 && remembered < 0) {
+      history.replaceState({...history.state, projectId: panels[current].id}, "");
+    }
+  }
+  select(0);
+  restoreProject();
+  window.addEventListener("hashchange", () => {
+    restoreProject();
+    if (indexForHash() >= 0) tablist.scrollIntoView({block:"start"});
   });
   const observesSize = "ResizeObserver" in window;
   if (observesSize) {
